@@ -1,0 +1,173 @@
+[gd_resource type="Resource" script_class="DialogueResource" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://dqlc8aw04ho08" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_8rqvy"]
+
+[resource]
+script = ExtResource("1_8rqvy")
+using_states = PackedStringArray()
+titles = {
+"start": "3"
+}
+character_names = PackedStringArray("Fufu", "Pupi")
+first_title = "3"
+lines = {
+"1": {
+&"id": "1",
+&"next_id": "3",
+"text": "start",
+"type": &"title"
+},
+"10": {
+&"id": "10",
+"mutation": {
+&"expression": Array[Dictionary]([{
+&"type": &"variable",
+&"value": "GameDialogueManager"
+}, {
+&"type": &"dot"
+}, {
+&"function": "action_give_crop_seeds",
+&"type": &"function",
+&"value": Array[Array]([])
+}]),
+&"is_blocking": true
+},
+&"next_id": "14",
+"parent_id": "8",
+"type": &"mutation"
+},
+"11": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "11",
+&"next_id": "12",
+"next_id_after": "14",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "No, I don't want them",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "No, I don't want them",
+"type": &"response"
+},
+"12": {
+"character": "Pupi",
+"character_replacements": Array[Dictionary]([]),
+&"id": "12",
+&"next_id": "14",
+"notes": "",
+"parent_id": "11",
+"tags": PackedStringArray(),
+"text": "I'm not ready to grow my farm yet.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "I'm not ready to grow my farm yet.",
+"type": &"dialogue"
+},
+"14": {
+&"id": "14",
+"is_snippet": false,
+&"next_id": "end",
+"type": &"goto"
+},
+"3": {
+"character": "Fufu",
+"character_replacements": Array[Dictionary]([]),
+&"id": "3",
+&"next_id": "4",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "[[Hi|Hello|Howdy]], nice to meet you.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "[[Hi|Hello|Howdy]], nice to meet you.",
+"type": &"dialogue"
+},
+"4": {
+"character": "Fufu",
+"character_replacements": Array[Dictionary]([]),
+&"id": "4",
+&"next_id": "5",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "Welcome to your new farm.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Welcome to your new farm.",
+"type": &"dialogue"
+},
+"5": {
+"character": "Fufu",
+"character_replacements": Array[Dictionary]([]),
+&"id": "5",
+&"next_id": "6",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "As you can see the cows and chickens are hungry.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "As you can see the cows and chickens are hungry.",
+"type": &"dialogue"
+},
+"6": {
+"character": "Fufu",
+"character_replacements": Array[Dictionary]([]),
+&"id": "6",
+&"next_id": "7",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "You need to grow some crops to feed them.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "You need to grow some crops to feed them.",
+"type": &"dialogue"
+},
+"7": {
+"character": "Fufu",
+"character_replacements": Array[Dictionary]([]),
+&"id": "7",
+&"next_id": "8",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "Here are some seeds to grow some crops.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Here are some seeds to grow some crops.",
+"type": &"dialogue"
+},
+"8": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "8",
+&"next_id": "9",
+"next_id_after": "14",
+"notes": "",
+"responses": PackedStringArray("8", "11"),
+"tags": PackedStringArray(),
+"text": "Take crop seeds",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Take crop seeds",
+"type": &"response"
+},
+"9": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "9",
+&"next_id": "10",
+"notes": "",
+"parent_id": "8",
+"tags": PackedStringArray(),
+"text": "Pupi:Yeah I can grow crops.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Pupi:Yeah I can grow crops.",
+"type": &"dialogue"
+}
+}
+raw_text = "~ start
+
+Fufu: [[Hi|Hello|Howdy]], nice to meet you.
+Fufu: Welcome to your new farm.
+Fufu: As you can see the cows and chickens are hungry.
+Fufu: You need to grow some crops to feed them.
+Fufu: Here are some seeds to grow some crops. 
+- Take crop seeds
+	Pupi:Yeah I can grow crops.
+	do GameDialogueManager.action_give_crop_seeds()
+- No, I don't want them
+	Pupi: I'm not ready to grow my farm yet.
+	
+=> END"
+metadata/dialogue_manager_version = "2.44.0"

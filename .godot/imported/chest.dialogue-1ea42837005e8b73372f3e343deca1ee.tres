@@ -1,0 +1,258 @@
+[gd_resource type="Resource" script_class="DialogueResource" load_steps=2 format=3]
+
+[ext_resource type="Script" uid="uid://dqlc8aw04ho08" path="res://addons/dialogue_manager/dialogue_resource.gd" id="1_nm8td"]
+
+[resource]
+script = ExtResource("1_nm8td")
+using_states = PackedStringArray()
+titles = {
+"start_chicken_pasture_box": "16",
+"start_cow_pasture_box": "3"
+}
+character_names = PackedStringArray("Pasture Box", "Pupi")
+first_title = "3"
+lines = {
+"1": {
+&"id": "1",
+&"next_id": "3",
+"text": "start_cow_pasture_box",
+"type": &"title"
+},
+"12": {
+&"id": "12",
+"is_snippet": false,
+&"next_id": "end",
+"type": &"goto"
+},
+"14": {
+&"id": "14",
+&"next_id": "16",
+"text": "start_chicken_pasture_box",
+"type": &"title"
+},
+"16": {
+"character": "Pasture Box",
+"character_replacements": Array[Dictionary]([]),
+&"id": "16",
+&"next_id": "17",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "[[Hi|Hello|Howdy]], your animals are hungry.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "[[Hi|Hello|Howdy]], your animals are hungry.",
+"type": &"dialogue"
+},
+"17": {
+"character": "Pasture Box",
+"character_replacements": Array[Dictionary]([]),
+&"id": "17",
+&"next_id": "18",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "Would you like to feed your chickens?",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Would you like to feed your chickens?",
+"type": &"dialogue"
+},
+"18": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "18",
+&"next_id": "19",
+"next_id_after": "26",
+"notes": "",
+"responses": PackedStringArray("18", "22"),
+"tags": PackedStringArray(),
+"text": "Yes",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Yes",
+"type": &"response"
+},
+"19": {
+"character": "Pupi",
+"character_replacements": Array[Dictionary]([]),
+&"id": "19",
+&"next_id": "20",
+"notes": "",
+"parent_id": "18",
+"tags": PackedStringArray(),
+"text": "Yeah! Let's feed my chickens.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Yeah! Let's feed my chickens.",
+"type": &"dialogue"
+},
+"20": {
+&"id": "20",
+"mutation": {
+&"expression": Array[Dictionary]([{
+&"type": &"variable",
+&"value": "GameDialogueManager"
+}, {
+&"type": &"dot"
+}, {
+&"function": "action_feed_the_animals",
+&"type": &"function",
+&"value": Array[Array]([])
+}]),
+&"is_blocking": true
+},
+&"next_id": "26",
+"parent_id": "18",
+"type": &"mutation"
+},
+"22": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "22",
+&"next_id": "23",
+"next_id_after": "26",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "No",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "No",
+"type": &"response"
+},
+"23": {
+"character": "Pupi",
+"character_replacements": Array[Dictionary]([]),
+&"id": "23",
+&"next_id": "26",
+"notes": "",
+"parent_id": "22",
+"tags": PackedStringArray(),
+"text": "No, I don't need to feed them. I have enough eggs.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "No, I don't need to feed them. I have enough eggs.",
+"type": &"dialogue"
+},
+"26": {
+&"id": "26",
+"is_snippet": false,
+&"next_id": "end",
+"type": &"goto"
+},
+"3": {
+"character": "Pasture Box",
+"character_replacements": Array[Dictionary]([]),
+&"id": "3",
+&"next_id": "4",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "[[Hi|Hello|Howdy]], your animals are hungry.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "[[Hi|Hello|Howdy]], your animals are hungry.",
+"type": &"dialogue"
+},
+"4": {
+"character": "Pasture Box",
+"character_replacements": Array[Dictionary]([]),
+&"id": "4",
+&"next_id": "5",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "Would you like to feed your cows?",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Would you like to feed your cows?",
+"type": &"dialogue"
+},
+"5": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "5",
+&"next_id": "6",
+"next_id_after": "12",
+"notes": "",
+"responses": PackedStringArray("5", "8"),
+"tags": PackedStringArray(),
+"text": "Yes",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Yes",
+"type": &"response"
+},
+"6": {
+"character": "Pupi",
+"character_replacements": Array[Dictionary]([]),
+&"id": "6",
+&"next_id": "7",
+"notes": "",
+"parent_id": "5",
+"tags": PackedStringArray(),
+"text": "Yeah! Let's feed my cows.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "Yeah! Let's feed my cows.",
+"type": &"dialogue"
+},
+"7": {
+&"id": "7",
+"mutation": {
+&"expression": Array[Dictionary]([{
+&"type": &"variable",
+&"value": "GameDialogueManager"
+}, {
+&"type": &"dot"
+}, {
+&"function": "action_feed_the_animals",
+&"type": &"function",
+&"value": Array[Array]([])
+}]),
+&"is_blocking": true
+},
+&"next_id": "12",
+"parent_id": "5",
+"type": &"mutation"
+},
+"8": {
+"character": "",
+"character_replacements": Array[Dictionary]([]),
+&"id": "8",
+&"next_id": "9",
+"next_id_after": "12",
+"notes": "",
+"tags": PackedStringArray(),
+"text": "No",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "No",
+"type": &"response"
+},
+"9": {
+"character": "Pupi",
+"character_replacements": Array[Dictionary]([]),
+&"id": "9",
+&"next_id": "12",
+"notes": "",
+"parent_id": "8",
+"tags": PackedStringArray(),
+"text": "No, I don't need to feed them. I have enough milk.",
+"text_replacements": Array[Dictionary]([]),
+"translation_key": "No, I don't need to feed them. I have enough milk.",
+"type": &"dialogue"
+}
+}
+raw_text = "~ start_cow_pasture_box
+
+Pasture Box: [[Hi|Hello|Howdy]], your animals are hungry.
+Pasture Box: Would you like to feed your cows?
+- Yes
+	Pupi: Yeah! Let's feed my cows.
+	do GameDialogueManager.action_feed_the_animals()
+- No
+	Pupi: No, I don't need to feed them. I have enough milk.
+	
+	
+=> END
+
+~ start_chicken_pasture_box
+
+Pasture Box: [[Hi|Hello|Howdy]], your animals are hungry.
+Pasture Box: Would you like to feed your chickens?
+- Yes
+	Pupi: Yeah! Let's feed my chickens.
+	do GameDialogueManager.action_feed_the_animals()
+
+- No
+	Pupi: No, I don't need to feed them. I have enough eggs.
+	
+	
+=> END"
+metadata/dialogue_manager_version = "2.44.0"
